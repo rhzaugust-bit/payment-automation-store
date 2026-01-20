@@ -1,0 +1,30 @@
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Usuário
+  participant FE as Frontend (Checkout)
+  participant BE as Backend (API)
+  participant PSP as Efí PSP
+
+  U->>FE: Acessa checkout e envia dados
+  FE->>BE: POST /api/payments (valor, pagador)
+  BE->>PSP: OAuth2 authorize (client_id, secret)
+  PSP-->>BE: access_token
+  BE->>PSP: PUT /v2/cob/{txid} (Pix)
+  PSP-->>BE: Cobrança Pix (loc, txid)
+  BE->>PSP: GET /v2/loc/{locId}/qrcode
+  PSP-->>BE: QR Code + Copia e Cola
+  BE->>PSP: POST /v1/charge (Boleto)
+  PSP-->>BE: charge_id
+  BE->>PSP: POST /v1/charge/{charge_id}/pay
+  PSP-->>BE: Dados do boleto (linha, pdf)
+  BE-->>FE: Detalhes Pix + Boleto + paymentId
+  FE-->>U: Exibe QR Code, código e boleto
+  U->>PSP: Efetua pagamento Pix/Boleto
+  PSP-->>BE: POST webhook (Pix/Boleto)
+  BE->>BE: Valida assinatura HMAC
+  BE->>BE: Atualiza status + logs + métricas
+  BE-->>FE: Disponível via GET /api/payments/:id
+  FE->>FE: Polling status
+  FE-->>U: Redireciona para sucesso ou falha
+```

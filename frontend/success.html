@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento confirmado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="result-page">
+  <main class="result">
+    <div class="result__icon result__icon--success">✔</div>
+    <h1>Pagamento confirmado</h1>
+    <p>Recebemos a confirmação do seu PSP. Seu pedido foi concluído com sucesso.</p>
+    <dl class="result__details">
+      <div>
+        <dt>ID da transação</dt>
+        <dd id="payment-id">—</dd>
+      </div>
+      <div>
+        <dt>Valor pago</dt>
+        <dd id="payment-amount">—</dd>
+      </div>
+      <div>
+        <dt>Método</dt>
+        <dd id="payment-method">—</dd>
+      </div>
+    </dl>
+    <a class="btn btn--primary" href="./index.html">Gerar nova cobrança</a>
+  </main>
+
+  <script type="module" src="./success.js"></script>
+</body>
+</html>

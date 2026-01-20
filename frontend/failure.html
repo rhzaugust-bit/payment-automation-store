@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento não confirmado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="result-page result-page--failure">
+  <main class="result">
+    <div class="result__icon result__icon--failure">!</div>
+    <h1>Não recebemos a confirmação</h1>
+    <p>O PSP informou que o pagamento não foi concluído ou expirou. Consulte os detalhes e tente novamente se necessário.</p>
+    <dl class="result__details">
+      <div>
+        <dt>ID da transação</dt>
+        <dd id="payment-id">—</dd>
+      </div>
+      <div>
+        <dt>Status informado</dt>
+        <dd id="payment-status">—</dd>
+      </div>
+      <div>
+        <dt>Valor</dt>
+        <dd id="payment-amount">—</dd>
+      </div>
+    </dl>
+    <a class="btn btn--primary" href="./index.html">Gerar nova cobrança</a>
+  </main>
+
+  <script type="module" src="./failure.js"></script>
+</body>
+</html>

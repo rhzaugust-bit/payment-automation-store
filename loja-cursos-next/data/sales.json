@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sale-001",
+    "courseId": "pix-qr-systems",
+    "buyerName": "Bruno Pacheco",
+    "buyerCompany": "Falcon Fintech",
+    "status": "confirmed",
+    "amount": 127,
+    "paymentId": "pix-001",
+    "createdAt": "2025-11-12T14:21:00.000Z"
+  },
+  {
+    "id": "sale-002",
+    "courseId": "nextjs-avancado",
+    "buyerName": "Carla Reis",
+    "buyerCompany": "Studio Gradient",
+    "status": "pending",
+    "amount": 147,
+    "paymentId": "pix-002",
+    "createdAt": "2025-11-13T09:45:00.000Z"
+  },
+  {
+    "id": "sale-003",
+    "courseId": "tailwind-pro",
+    "buyerName": "Matheus Sato",
+    "buyerCompany": "Pixel Forge",
+    "status": "confirmed",
+    "amount": 77,
+    "paymentId": "pix-003",
+    "createdAt": "2025-11-14T17:05:00.000Z"
+  }
+]

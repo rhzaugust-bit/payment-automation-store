@@ -1,0 +1,23 @@
+[
+  {
+    "id": "user-aurora",
+    "name": "Helena Duarte",
+    "email": "helena@aurora.academy",
+    "role": "founder",
+    "avatar": "/images/admin/helena.png"
+  },
+  {
+    "id": "user-curadoria",
+    "name": "Rafael Monteiro",
+    "email": "rafael@aurora.academy",
+    "role": "content-curator",
+    "avatar": "/images/admin/rafael.png"
+  },
+  {
+    "id": "user-suporte",
+    "name": "Luiza Prado",
+    "email": "luiza@aurora.academy",
+    "role": "support-lead",
+    "avatar": "/images/admin/luiza.png"
+  }
+]

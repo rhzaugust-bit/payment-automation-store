@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout Seguro - Pagamentos Efí</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <h1>Automação de Pagamentos 24/7</h1>
+      <p>Integração direta com PSP oficial, com Pix e boleto prontos para produção.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Nova cobrança</h2>
+      <form id="payment-form" class="form">
+        <div class="field-group">
+          <label for="amount">Valor (R$)</label>
+          <input type="number" id="amount" name="amount" placeholder="150.00" step="0.01" min="1" required>
+        </div>
+
+        <div class="field-group">
+          <label for="description">Descrição</label>
+          <input type="text" id="description" name="description" maxlength="140" placeholder="Assinatura premium" required>
+        </div>
+
+        <div class="form__grid">
+          <div class="field-group">
+            <label for="name">Nome completo</label>
+            <input type="text" id="name" name="name" maxlength="120" placeholder="Maria da Silva" required>
+          </div>
+
+          <div class="field-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="maria@email.com" required>
+          </div>
+
+          <div class="field-group">
+            <label for="document">CPF</label>
+            <input type="text" id="document" name="document" inputmode="numeric" pattern="\d{11}" placeholder="12345678901" required>
+            <small class="hint">Digite apenas números.</small>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary" id="submit-btn">Criar cobrança</button>
+      </form>
+    </section>
+
+    <section id="payment-details" class="card card--details hidden">
+      <div class="details-header">
+        <div>
+          <h2>Status do pagamento</h2>
+          <p id="payment-status">Aguardando pagamento</p>
+        </div>
+        <span class="badge" id="status-badge">pending</span>
+      </div>
+
+      <div class="details-grid">
+        <article class="details-block">
+          <header>
+            <h3>Pix QR Code</h3>
+            <p>Escaneie com seu app bancário favorito.</p>
+          </header>
+          <img id="pix-qr" alt="QR Code Pix" src="" class="qr-image">
+          <div class="code-box">
+            <label>Código Copia e Cola</label>
+            <textarea id="pix-code" readonly></textarea>
+            <button class="btn btn--secondary" id="copy-pix">Copiar código</button>
+          </div>
+        </article>
+
+        <article class="details-block">
+          <header>
+            <h3>Boleto bancário</h3>
+            <p>Pagamento disponível até a data de vencimento.</p>
+          </header>
+          <div class="code-box">
+            <label>Linha digitável</label>
+            <textarea id="boleto-barcode" readonly></textarea>
+            <button class="btn btn--secondary" id="copy-boleto">Copiar linha</button>
+          </div>
+          <div class="actions">
+            <a id="boleto-link" class="btn btn--ghost" target="_blank" rel="noopener">Abrir boleto PDF</a>
+          </div>
+          <dl class="meta">
+            <div>
+              <dt>Vencimento</dt>
+              <dd id="boleto-due"></dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="logs" class="card card--logs hidden">
+      <div class="details-header">
+        <h2>Eventos recentes</h2>
+        <button class="btn btn--ghost" id="toggle-logs">Recarregar</button>
+      </div>
+      <pre id="log-output" class="log-output"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Checkout exemplo integrando Pix e boleto via Efí PSP. Fluxo completo assinado e auditável.</p>
+  </footer>
+
+  <script src="./main.js" type="module"></script>
+</body>
+</html>
